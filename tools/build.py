@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 OUT = ROOT / "_site"
-SITE = os.environ.get("SITE_URL", "").rstrip("/")
+SITE = re.sub(r"^http://", "https://", os.environ.get("SITE_URL", "").rstrip("/"))  # GitHub serves the site over https
 BUILD = time.strftime("%Y%m%d%H%M")
 
 HEADER = re.compile(r"^\s*<!--page(.*?)-->", re.S)
