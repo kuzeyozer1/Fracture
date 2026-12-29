@@ -1,0 +1,163 @@
+<!--page title="Fracture SMP guides · World Edit, staff tools, army battles, cannons, story" desc="How to use World Edit, the staff tools and grief log, army battles, orbital cannons, kits, story mode, the Far Lands and the Underworld in Fracture SMP." nav="guides"-->
+
+<div class="page-head"><div class="wrap">
+  <span class="eyebrow">Guides</span>
+  <h1>How everything works</h1>
+  <p>Short guides for the big features. For every command in one list, see <a href="commands.html">Commands</a>.</p>
+</div></div>
+
+<div class="wrap docs">
+  <nav class="toc" aria-label="Guides">
+    <span class="t">Guides</span>
+    <a href="#start">First steps</a><a href="#world-edit">World Edit</a><a href="#staff">Staff tools</a><a href="#grief">Grief log</a><a href="#battles">Army battles</a><a href="#bots">PvP bots</a><a href="#orbital">Orbital cannons</a><a href="#kits">Kits</a><a href="#story">Story mode</a><a href="#worlds">Far Lands &amp; Underworld</a><a href="#admins">For server owners</a>
+  </nav>
+  <div class="doc">
+
+    <div class="block" id="start">
+      <h2>🚀 First steps</h2>
+      <ol>
+        <li><b>Open the menu.</b> <kbd>M</kbd> in the mod, <code>/fracture</code> in the Paper plugin, the Fracture Menu book or <code>/fm</code> on Bedrock.</li>
+        <li><b>Claim a kit</b> in the Kits tab. A kit replaces your whole inventory, armour and offhand too, so put things you want to keep in your ender chest (<code>/ec</code>) first.</li>
+        <li><b>Do your daily</b> (<code>/daily</code>) and look at today's three quests (<code>/quests</code>) for coins.</li>
+        <li><b>Claim your base</b> with <code>/claim</code>. You get 9 chunks free.</li>
+        <li><b>Using powers?</b> In the mod, <kbd>R</kbd> and <kbd>V</kbd> use your two abilities. In the plugin it's <kbd>F</kbd> and <kbd>Sneak</kbd>+<kbd>F</kbd>.</li>
+      </ol>
+      <figure><img src="assets/img/menu-home.webp" alt="The Home tab of the Fracture menu with stats and quick actions" loading="lazy" width="1280" height="720"><figcaption>The Home tab: your stats, quick actions and who is online.</figcaption></figure>
+    </div>
+
+    <div class="block" id="world-edit">
+      <h2>🧱 World Edit <span class="tag op">Ops</span> <span class="tag paper">Mod + Paper</span></h2>
+      <p>Change thousands of blocks at once. It works like the WorldEdit people already know: two slashes, then the command.</p>
+      <h3>1. Select a box</h3>
+      <p>Type <code>//wand</code> to get the <b>Fracture Wand</b> (a wooden axe). <b>Left-click</b> a block for corner 1 and <b>right-click</b> another block for corner 2. While you hold the wand, a purple outline shows the box. <code>//pos1</code> and <code>//pos2</code> use the block you stand on instead.</p>
+      <h3>2. Change it</h3>
+<pre>//set &lt;block&gt;            <span class="c">fill the box (//set air clears it)</span>
+//walls &lt;block&gt;          <span class="c">only the four sides</span>
+//outline &lt;block&gt;        <span class="c">sides, floor and roof</span>
+//replace &lt;from&gt; &lt;to&gt;    <span class="c">swap one block for another</span>
+//sphere &lt;block&gt; &lt;r&gt;     <span class="c">a ball around you (radius 1-40)</span>
+//hsphere &lt;block&gt; &lt;r&gt;    <span class="c">a hollow ball</span></pre>
+      <h3>3. Move builds</h3>
+<pre>//copy      <span class="c">remember the box, relative to where you stand</span>
+//cut       <span class="c">copy, then clear it</span>
+//paste     <span class="c">paste it where you stand now (//paste -a skips air)</span>
+//rotate    <span class="c">turn the copy 90°</span></pre>
+      <h3>4. Fix mistakes</h3>
+      <p><code>//undo</code> and <code>//redo</code> remember your last 15 changes. <code>//size</code> tells you how big the box is, and <code>//desel</code> clears it.</p>
+      <div class="note tip">Chests, barrels and signs keep what's in them when you copy, paste or undo, and replacing a chest never spills its items on the ground.</div>
+      <p class="small muted">One change can be up to 200,000 blocks. Server owners change this with <code>worldEditMaxBlocks</code> (mod) or <code>world-edit.max-blocks</code> in <code>config.yml</code> (Paper). In the mod, the Staff tab has Wand, Undo, Redo and Clear buttons.</p>
+    </div>
+
+    <div class="block" id="staff">
+      <h2>👮 Staff tools <span class="tag op">Ops</span> <span class="tag paper">Mod + Paper</span></h2>
+      <figure><img src="assets/img/staff-tab.webp" alt="The Staff tab: a player list, vanish and staff mode, World Edit buttons, grief log buttons and an army battle in progress" loading="lazy" width="1280" height="720"><figcaption>The Staff tab in the mod. The Paper plugin has the same tools behind the Staff Tools button in <code>/fracture</code>.</figcaption></figure>
+<pre>/mute &lt;player&gt; [10m|2h|7d] [reason]     <span class="c">no time = until /unmute</span>
+/unmute &lt;player&gt;
+/tempban &lt;player&gt; &lt;30m|1d|1w&gt; [reason]  <span class="c">uses the normal ban list, so /pardon works too</span>
+/freeze &lt;player&gt;                        <span class="c">again to let them go</span>
+/vanish  (or /v)                         <span class="c">players who aren't ops can't see you</span>
+/staff                                   <span class="c">vanish + spectator; /staff again puts you back</span>
+/staff list</pre>
+      <ul>
+        <li><b>Freeze</b> stops a player from moving, breaking or placing until you freeze them again.</li>
+        <li><b>Vanish</b> hides you from the world and the tab list for everyone who isn't an op. It stays on if you log out and back in.</li>
+        <li><b>Staff mode</b> turns on vanish and spectator mode so you can fly through walls to check on someone. Run <code>/staff</code> again and your game mode and position come back.</li>
+        <li>Ops can't be banned with <code>/tempban</code>.</li>
+      </ul>
+      <p>In the Paper plugin's Staff Tools menu, every player has a head: <b>left-click</b> mutes for 10 minutes, <b>right-click</b> freezes and <b>shift-click</b> bans for a day.</p>
+    </div>
+
+    <div class="block" id="grief">
+      <h2>🕵️ Grief log and rollback <span class="tag op">Ops</span> <span class="tag paper">Mod + Paper</span></h2>
+      <p>Every block that a player places or breaks is written down. When someone wrecks a base, you can see who did it and put it all back.</p>
+<pre>/grief here                         <span class="c">who changed the block you're looking at</span>
+/grief near [radius]                <span class="c">recent changes around you</span>
+/grief player &lt;name&gt;                <span class="c">what one player changed</span>
+/grief rollback &lt;name&gt; &lt;minutes&gt;    <span class="c">undo everything they did in that time</span></pre>
+      <p>Rollback goes newest first: blocks the player placed are removed if they're still there, and blocks they broke come back if the spot is still empty. The mod also saves every change to <code>config/fracture-smp/grief-log.txt</code>.</p>
+    </div>
+
+    <div class="block" id="battles">
+      <h2>⚔️ Army battles <span class="tag op">Ops</span> <span class="tag">Mod</span></h2>
+      <figure><img src="assets/img/battle-wide.webp" alt="Red and Blue bot armies charging at each other" loading="lazy" width="1280" height="720"></figure>
+<pre>/bot battle &lt;per side&gt; [red class] [blue class] [difficulty]
+/bot battle 20 knight archer hard     <span class="c">20 knights against 20 archers</span>
+/bot battle stop</pre>
+      <p>A Red army and a Blue army appear 16 blocks in front of you. A boss bar shows how many are left on each side. The battle ends when one side is gone, after 6 minutes, or with <code>/bot battle stop</code>. The result is shown in the Staff tab.</p>
+      <ul>
+        <li><b>Classes:</b> <code>sword</code>, <code>archer</code>, <code>mace</code>, <code>spear</code>, <code>axe</code>, <code>knight</code> and <code>mixed</code>.</li>
+        <li><b>Size:</b> up to 40 a side by default. Server owners can raise <code>battleMaxPerSide</code> up to 100.</li>
+        <li>Battle bots leave players alone unless a player hits them, so you can stand in the middle and watch.</li>
+        <li>Bots with spears lunge at you from a few blocks away, and hard or insane bots with maces jump with a wind burst before they smash.</li>
+      </ul>
+    </div>
+
+    <div class="block" id="bots">
+      <h2>🤖 PvP bots <span class="tag">Mod</span></h2>
+<pre>/bot summon &lt;any name&gt; [easy|normal|hard|insane] [kit]
+/bot squad &lt;n&gt; [difficulty] [prefix] [kit]
+/bot duel [difficulty] [weapon]
+/bot follow|guard|attack|freeze|tp|remove &lt;bot&gt;
+/bot set &lt;bot&gt; difficulty|weapon|armor|skin|team|kit &lt;value&gt;
+/bot build &lt;structure&gt; [bots]</pre>
+      <p>Give a bot any name ("?" picks a random one) and any kit. The Bots tab does all of this with buttons. To keep the server smooth, bots with no player within 80 blocks rest, and only the 30 bots nearest to players think at once.</p>
+    </div>
+
+    <div class="block" id="orbital">
+      <h2>🛰️ Orbital cannons</h2>
+      <p>Run <code>/orbital link [cannon]</code> (or press Link in the Orbitals tab) to get a <b>one-use fishing rod</b>. Cast it at your target: a beam locks on for 2 seconds, then the strike hits and the rod breaks.</p>
+      <ul>
+        <li><b>Orbital Cannon</b>: <i>Stab</i> drills straight down, <i>Nuke</i> drops rings of TNT (1–10 rings).</li>
+        <li><b>Radar Cannon</b>: formations Even, Rings, Double rings, Original (golden spiral) and Flower, radius 4–40.</li>
+        <li><b>Mob Cannon</b>: drops zombies, skeletons, creepers, blazes, ravagers… or wardens (op-only by default).</li>
+        <li><b>Void Pearl Cannon</b>: sends Void Stalkers that blink behind the target.</li>
+        <li><b>360 Pearl Cannon</b>: 24 pearls fly out in a ring, then you land at the target.</li>
+        <li><b>Portal Barrage</b>: builds Nether portals in the sky and pours TNT minecarts through them.</li>
+        <li><b>Portal Stasis</b>: hooks a player or mob and pulls them through a portal to you.</li>
+      </ul>
+      <p>Ops get rods for free. Other players pay 1 Fishing Rod + 1 <b>Orbital Core</b>: craft it (diamond, TNT, eye of ender) or find it in Far Lands outposts 1500+ blocks from spawn. The Paper plugin and Bedrock add-on have orbital strikes too.</p>
+    </div>
+
+    <div class="block" id="kits">
+      <h2>🎒 Kits</h2>
+      <p>There are 18 built-in kits (Starter, Sword, Axe &amp; Shield, Mace, Crystal, Netherite Pot, Potion PvP, UHC, Archer, Trident, Crossbow, Builder, Miner, Farmer, Orbital, Bot Commander, Sky and Chaos) and 664 Unstable SMP kits under <b>★ Unstable</b> in the mod.</p>
+      <ul>
+        <li><b>Claiming a kit replaces your whole inventory</b>, armour and offhand too. Your ender chest stays.</li>
+        <li>Operators never wait for kit cooldowns.</li>
+        <li>Admins save a new kit from their own inventory with <code>/kit create &lt;name&gt; [minutes]</code>, and can lock kits or make them ops-only.</li>
+      </ul>
+    </div>
+
+    <div class="block" id="story">
+      <h2>📖 Story mode <span class="tag">Mod</span></h2>
+      <p>Play the Unstable SMP storylines as 13 chapters, alone or with friends. Press <kbd>J</kbd> (the Story tab) or type <code>/story</code>.</p>
+      <ul>
+        <li>Pick who you are with <code>/story characters</code>: yourself, Wemmbu, FlameFrags, Spoke, ParrotX2, Eggchan or JumperWho. Heroes get their gear for the chapter, and your own items come back after.</li>
+        <li>Chapters have talking, quests, choices that change later chapters, fights against bots in faction kits, and orbital strikes.</li>
+        <li>In a story fight you're knocked out instead of dying, so you never lose items. If everyone is knocked out, the fight starts again.</li>
+        <li>Friends near you join when you press Play. Others can click Join.</li>
+      </ul>
+    </div>
+
+    <div class="block" id="worlds">
+      <h2>🌌 The Far Lands and the Underworld <span class="tag">Mod</span></h2>
+      <h3>The Far Lands</h3>
+      <p>The place where Minecraft "breaks": walls of land up to the sky, floating slabs and glitch areas, in 21 biomes plus the upside-down Negative Far Lands. Go there with <code>/farlands</code>.</p>
+      <h3>The Underworld</h3>
+      <p>A dark world under the Nether with 18 biomes, the 20-Portal Hub, the Hall of Ten Statues and the Citadel. To get there, fall into the void under the Nether (an Orbital Stab shot can break the Nether's floor) or go through the Rift in the Far Lands. Only Soul Keepers can build there; ops can give a <b>Bound Soul</b> with <code>/underworld soul</code>.</p>
+    </div>
+
+    <div class="block" id="admins">
+      <h2>⚙️ For server owners</h2>
+      <ul>
+        <li><b>Modes:</b> <code>/mode on LIFESTEAL</code>, or pick a preset: <code>/preset lifesteal|gems|chaos|elements|hardcore|off</code>.</li>
+        <li><b>Plugins:</b> switch any server plugin off with <code>/plugin off TIMBER</code>, or in the Plugins tab.</li>
+        <li><b>Settings:</b> the Admin tab, or <code>/smp config &lt;key&gt; &lt;value&gt;</code>. Files are in <code>config/fracture-smp/</code> (mod) and <code>plugins/FractureSMP/</code> (Paper).</li>
+        <li><b>Lag stopper</b> is on by default: far-away bots rest and only the nearest bots think. When the server is busy, bots think less often and old dropped items are cleaned up.</li>
+        <li><b>Your own builds:</b> save a build with a structure block and copy the <code>.nbt</code> into <code>config/fracture-smp/structures/</code>. Bots can then build it with <code>/bot build &lt;name&gt;</code>.</li>
+        <li><b>Unstable SMP builds</b> are not in the public download. Owners who have them add their own <code>.litematic</code> files.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>

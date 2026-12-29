@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0814">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<link rel="canonical" href="{{url}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fracture SMP">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{site}}/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/site.css?v={{build}}">
+{{head}}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./" aria-label="Fracture SMP home"><img src="assets/icon.svg" alt="" width="30" height="30"><span>FRACTURE<small>SMP · FREE</small></span></a>
+  <nav class="links" aria-label="Main">
+    <a href="./" data-nav="home">Home</a>
+    <a href="guides.html" data-nav="guides">Guides</a>
+    <a href="commands.html" data-nav="commands">Commands</a>
+    <a href="changelog.html" data-nav="changelog">Updates</a>
+    <a href="https://kuzeyarcade.fun/">Kuzey Arcade ↗</a>
+    <a class="cta-dl" href="download.html" data-nav="download">⬇ Download</a>
+  </nav>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+
+<main id="main">
+{{body}}
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="30" height="30"><span>FRACTURE<small>SMP · FREE</small></span></a>
+      <p>The whole SMP toolbox for Minecraft, free forever. Made by Kuzey for Kuzey Arcade.</p>
+      <p class="status" data-status><span class="dot"></span><span class="st-txt">fracture2.mcsh.gg</span></p>
+    </div>
+    <div><h4>Get it</h4><a href="download.html#mod">Fabric mod</a><a href="download.html#paper">Paper plugin</a><a href="download.html#bedrock">Bedrock add-on</a><a href="download.html#server">Run a server</a></div>
+    <div><h4>Learn</h4><a href="guides.html">Guides</a><a href="commands.html">All commands</a><a href="guides.html#world-edit">World Edit</a><a href="guides.html#staff">Staff tools</a><a href="changelog.html">What's new</a></div>
+    <div><h4>More</h4><a href="https://kuzeyarcade.fun/">Kuzey Arcade</a><a href="https://kuzeyarcade.fun/server/">Our server</a><a href="https://github.com/kuzeyozer1/kuzey-arcade2">Source code</a><a href="https://github.com/kuzeyozer1/kuzey-arcade2/releases">All releases</a></div>
+  </div>
+  <div class="fine">Fracture SMP is an original fan-made project. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/site.js?v={{build}}"></script>
+{{scripts}}
+</body>
+</html>

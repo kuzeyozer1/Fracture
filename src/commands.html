@@ -1,0 +1,176 @@
+<!--page title="Fracture SMP commands · every command in one list" desc="Search every Fracture SMP command: kits, coins, claims, clans, bots, army battles, orbital cannons, World Edit, staff tools and admin settings." nav="commands"-->
+
+<div class="page-head"><div class="wrap">
+  <span class="eyebrow">Commands</span>
+  <h1>Every command</h1>
+  <p>Search or filter. <span class="tag op">Op</span> means only operators can use it. Most things also have a button in the menu, so you rarely need to type them. On Bedrock, everything is in the Fracture Menu book (<code>/fm</code>).</p>
+</div></div>
+
+<div class="wrap">
+  <div class="cmd-tools">
+    <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Search: kit, claim, battle, //set…" autocomplete="off" aria-label="Search commands"></label>
+    <div class="filters" role="group" aria-label="Filter">
+      <button class="tab" type="button" data-f="all" aria-pressed="true" aria-selected="true">All</button>
+      <button class="tab" type="button" data-f="player" aria-selected="false">Everyone</button>
+      <button class="tab" type="button" data-f="op" aria-selected="false">Ops</button>
+      <button class="tab" type="button" data-f="paper" aria-selected="false">Works in Paper</button>
+    </div>
+  </div>
+  <p class="small muted" id="count" aria-live="polite"></p>
+  <div id="list"></div>
+  <div class="empty" id="empty" hidden>No command matches that. Try a shorter word, or <code>/fracture help</code> in the game.</div>
+</div>
+
+<!--scripts-->
+<script>
+(function(){
+// [command, what it does, op only?, works in the Paper plugin?]
+var G=[
+ ['🏠 Basics',[
+  ['/menu','Open the Fracture menu (or press M).',0,1],
+  ['/fracture help','List the commands in the game.',0,0],
+  ['/sethome · /home · /delhome · /homes','Save and go to your homes.',0,1],
+  ['/spawn · /back','Go to spawn, or back to where you were.',0,0],
+  ['/tpa <player> · /tpahere · /tpaccept · /tpdeny','Ask to teleport to someone, or answer a request (Paper has /tpa, /tpaccept and /tpdeny).',0,1],
+  ['/sit','Sit down anywhere (or right-click a stair).',0,1],
+  ['/ec','Open your ender chest anywhere.',0,1],
+  ['/journal','Get the Recipe Journal with all 25 recipes.',0,1],
+  ['/stats · /profile','Your stats and profile.',0,0],
+  ['/leaderboard [kills|botkills|strikes|events|deaths]','The top players.',0,0],
+  ['/setting <toasts|trail|killEffect|bountyAlerts|privateProfile> on|off','Your own settings.',0,0],
+  ['/setspawn','Set the server spawn.',1,1]]],
+ ['🎒 Kits',[
+  ['/kit · /kit <name>','See the kits, or claim one. It replaces your whole inventory (not the ender chest).',0,1],
+  ['/kit browse <law|cindercrest|mafia|prison|pvp|other> [page]','Browse the 664 Unstable SMP kits.',0,0],
+  ['/kit create <name> [minutes]','Save your inventory as a new kit with a cooldown.',1,0],
+  ['/kit lock|unlock|delete|cooldown|give|reset','Manage kits.',1,0]]],
+ ['🪙 Coins and shop',[
+  ['/coins · /pay <player> <amount>','See your coins, or give some to a player.',0,1],
+  ['/coins give|take <player> <amount>','Change a player\'s coins (Paper also has set).',1,1],
+  ['/shop [buy <item>]','The 22-item coin shop.',0,1],
+  ['/daily · /quests','The daily reward and today\'s 3 quests.',0,1],
+  ['/bounty <player> <amount>','Put coins on a player\'s head.',0,1],
+  ['/ah [sell <price>|buy <id>|cancel <id>]','The auction house. Hold an item and /ah sell to sell it.',0,1],
+  ['/crate [open|buy <crate>|free]','Open crates. /crate free gives a free Common key every day.',0,1],
+  ['/crate give <player> <crate> [n]','Give crate keys.',1,0],
+  ['/cosmetic <id>','Wear a cosmetic.',0,0]]],
+ ['🛡️ Claims and clans',[
+  ['/claim · /unclaim','Claim or unclaim the chunk you stand in (9 free).',0,1],
+  ['/claim show|buy|list|map','See your claims, buy more chunks, or open the map (Paper has show and map).',0,1],
+  ['/unclaim all','Remove all your claims.',0,0],
+  ['/trust <player> · /untrust <player>','Let a player build in your claims. Trusted players can\'t hurt each other.',0,1],
+  ['/clan create <name> <TAG>','Make a clan with a coloured [TAG].',0,1],
+  ['/clan invite|join|leave|kick|disband','Manage your clan.',0,1],
+  ['/clan color|deposit|withdraw|info|list','Clan colour, the shared clan bank, and info.',0,1],
+  ['/cc <message>','Clan chat.',0,1]]],
+ ['❤️ Modes and powers',[
+  ['/mode list','Which modes are on.',0,0],
+  ['/mode on|off <MODE>','Turn a mode on or off, e.g. /mode on LIFESTEAL. In Paper: /mode LIFESTEAL on.',1,1],
+  ['/preset <lifesteal|gems|chaos|elements|hardcore|off>','Turn on a one-click preset.',1,1],
+  ['/hearts · /lives','Your hearts or lives.',0,0],
+  ['/withdraw','Turn a spare heart into an item.',0,1],
+  ['/revive <player>','Bring an eliminated player back.',0,1],
+  ['/ability 1|2','Use your power (same as R and V, or F and Sneak+F).',0,1],
+  ['/power <source> · /powers','Pick or see your power.',0,1],
+  ['/element <fire|water|earth|air|lightning|ice>','Pick your element in Elemental SMP.',0,0],
+  ['/gem give|energy','Give gems or change gem energy.',1,0],
+  ['/glitch reroll <player>','Give a player a new glitch power.',1,0],
+  ['/manhunt bots <n>','Practise Manhunt alone against hunter bots.',0,0],
+  ['/manhunt runner|remove <player>','Pick the Manhunt runners. In Paper: /manhunt <runner>.',1,1],
+  ['/plugin [list] · /plugin on|off <PLUGIN>','Switch server plugins like TIMBER or CLAIMS on or off. In Paper: /plugin TIMBER off.',1,1]]],
+ ['⚔️ Weapons and cannons',[
+  ['/forge [weapon]','Forge a legendary weapon (only one of each per server).',0,1],
+  ['/legendary','Who holds each legendary weapon.',0,1],
+  ['/legendary reset|give <weapon>','Reset or give a legendary weapon. In Paper: /legendary free <weapon>.',1,1],
+  ['/orbital link [cannon]','Get a one-use rod. Cast it at your target to fire.',0,0],
+  ['/orbital set <key> <value>','Change your cannon settings (rings, formation, radius…).',0,0],
+  ['/orbital give <player> <cannon> · /orbital strike <pos> <cannon>','Give a rod, or fire a strike at a spot.',1,0],
+  ['/orbital toggle on|off','Allow or stop orbital strikes on the server.',1,0],
+  ['/fgive <item> [player]','Give a Fracture item.',1,1]]],
+ ['🤖 Bots and battles',[
+  ['/bot summon <any name> [easy|normal|hard|insane] [kit]','Summon a PvP bot.',0,0],
+  ['/bot squad <n> [difficulty] [prefix] [kit]','Summon a group of bots.',0,0],
+  ['/bot duel [difficulty] [weapon]','Duel a bot.',0,0],
+  ['/bot follow|guard|attack|freeze|unfreeze|tp|tpto|say|info|remove <bot>','Tell a bot what to do.',0,0],
+  ['/bot set <bot> difficulty|weapon|armor|skin|team|mode|kit <value>','Change a bot.',0,0],
+  ['/bot build <structure> [bots] · /bot build stop','Bots build a structure block by block.',0,0],
+  ['/bot team join|leave · /bot list','Join the bot team, or list bots.',0,0],
+  ['/bot removeall','Remove every bot.',1,0],
+  ['/bot battle <per side> [red class] [blue class] [difficulty]','Two bot armies fight. Classes: sword, archer, mace, spear, axe, knight, mixed.',1,0],
+  ['/bot battle stop','End the battle.',1,0],
+  ['/event ffa|koth|bossrush|start|stop|addbots','Run a server event.',1,0],
+  ['/event join|leave','Join or leave the event.',0,0]]],
+ ['🧱 World Edit',[
+  ['//wand','Get the Fracture Wand. Left-click and right-click two corners.',1,1],
+  ['//pos1 · //pos2','Set a corner where you stand.',1,1],
+  ['//set <block>','Fill the box.',1,1],
+  ['//walls <block> · //outline <block>','Only the sides, or sides, floor and roof.',1,1],
+  ['//replace <from> <to>','Swap one block for another in the box.',1,1],
+  ['//sphere <block> <radius> · //hsphere','A full or hollow ball around you (radius 1-40).',1,1],
+  ['//copy · //cut · //paste [-a] · //rotate','Move whole builds. -a skips air.',1,1],
+  ['//undo · //redo','Undo or redo (the last 15 changes).',1,1],
+  ['//size · //desel','How big the box is, or clear it.',1,1]]],
+ ['👮 Staff tools',[
+  ['/mute <player> [10m|2h|7d] [reason] · /unmute <player>','Stop a player from chatting.',1,1],
+  ['/tempban <player> <30m|1d|1w> [reason]','Ban for a while (on the normal ban list).',1,1],
+  ['/freeze <player>','Stop a player from moving, breaking or placing. Again to let them go.',1,1],
+  ['/vanish · /v','Hide from everyone who isn\'t an op.',1,1],
+  ['/staff · /staff list','Vanish + spectator, and back where you started.',1,1],
+  ['/grief here · /grief near [radius]','Who changed this block, or what changed nearby.',1,1],
+  ['/grief player <name>','What one player changed.',1,1],
+  ['/grief rollback <name> <minutes>','Undo what a player did.',1,1]]],
+ ['🌌 Story and worlds',[
+  ['/story','Open story mode (or press J).',0,0],
+  ['/story characters','Pick who you play as.',0,0],
+  ['/farlands','Go to the Far Lands.',0,0],
+  ['/underworld soul','Give a Bound Soul so a player can build in the Underworld.',1,0],
+  ['/structures [list] · /structures tp|raid <build>','Visit or raid Unstable SMP builds (when the server has them).',0,0],
+  ['/structures scan|build <build|all>|setspawn|auto','Set up the Unstable builds.',1,0]]],
+ ['⚙️ Server settings',[
+  ['/smp config <key> <value>','Change a setting.',1,0],
+  ['/smp ban|unban <item> · /smp bans','Ban an item on the server.',1,0],
+  ['/smp enchantlimit <enchant> <level>','Limit an enchantment.',1,0],
+  ['/smp structure list|place <name>','Place a saved structure.',1,0],
+  ['/smp reload · /smp save','Reload or save the config.',1,0],
+  ['/fracture reload|save','Reload or save the Paper plugin.',1,1]]]
+];
+var esc=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+var list=document.getElementById('list'),q=document.getElementById('q'),cnt=document.getElementById('count'),empty=document.getElementById('empty');
+var html='';
+G.forEach(function(g,gi){
+  html+='<div class="cmd-group" data-g="'+gi+'"><h2>'+g[0]+'</h2><div class="cmd-list">';
+  g[1].forEach(function(c){
+    var first=c[0].split(' · ')[0].replace(/\s*[\[<].*$/,'');
+    html+='<div class="cmd" data-op="'+c[2]+'" data-paper="'+c[3]+'" data-s="'+esc((c[0]+' '+c[1]+' '+g[0]).toLowerCase())+'"><code>'+esc(c[0])+'</code><span class="d">'+esc(c[1])+'</span><span class="tags">'+(c[2]?'<span class="tag op">Op</span>':'')+(c[3]?'<span class="tag paper">Paper</span>':'')+'<button class="copy" type="button" data-c="'+esc(first)+'" aria-label="Copy '+esc(first)+'">Copy</button></span></div>';
+  });
+  html+='</div></div>';
+});
+list.innerHTML=html;
+var rows=[].slice.call(list.querySelectorAll('.cmd')),groups=[].slice.call(list.querySelectorAll('.cmd-group'));
+var filter='all';
+function run(){
+  var t=q.value.trim().toLowerCase(),n=0;
+  rows.forEach(function(r){
+    var ok=(!t||r.getAttribute('data-s').indexOf(t)>=0)&&(filter==='all'||(filter==='op'&&r.getAttribute('data-op')==='1')||(filter==='player'&&r.getAttribute('data-op')==='0')||(filter==='paper'&&r.getAttribute('data-paper')==='1'));
+    r.hidden=!ok;if(ok)n++;
+  });
+  groups.forEach(function(g){g.hidden=!g.querySelector('.cmd:not([hidden])')});
+  cnt.textContent=n+' command'+(n===1?'':'s');
+  empty.hidden=n>0;
+  var u=new URL(location.href);if(t)u.searchParams.set('q',t);else u.searchParams.delete('q');history.replaceState(null,'',u);
+}
+q.addEventListener('input',run);
+[].slice.call(document.querySelectorAll('[data-f]')).forEach(function(b){
+  b.addEventListener('click',function(){
+    filter=b.getAttribute('data-f');
+    [].slice.call(document.querySelectorAll('[data-f]')).forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');x.setAttribute('aria-pressed',x===b?'true':'false')});
+    run();
+  });
+});
+list.addEventListener('click',function(e){var b=e.target.closest('.copy');if(b)FR.copy(b.getAttribute('data-c'),'Copied '+b.getAttribute('data-c'));});
+var pre=new URLSearchParams(location.search).get('q');if(pre)q.value=pre;
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});
+run();
+})();
+</script>
+<!--/scripts-->
