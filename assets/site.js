@@ -83,6 +83,11 @@
     mod: { tag: 'fracture-smp-latest', re: /^fracture-smp-(\d[\d.]*)\.jar$/ },
     paper: { tag: 'fracture-paper-latest', re: /^fracture-paper-(\d[\d.]*)\.jar$/ }
   };
+  function newer(a, b) { // "2.10.0" is newer than "2.9.1"
+    var x = a.split('.'), y = b.split('.');
+    for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
+    return false;
+  }
   function applyRel(kind, info) {
     if (!info) return;
     $$('[data-dl="' + kind + '"]').forEach(function (a) { a.href = info.url; });
@@ -99,7 +104,7 @@
         var best = null;
         (d.assets || []).forEach(function (as) {
           var m = RELS[kind].re.exec(as.name);
-          if (m) best = { v: m[1], url: as.browser_download_url };
+          if (m && (!best || newer(m[1], best.v))) best = { v: m[1], url: as.browser_download_url };
         });
         if (best) { applyRel(kind, best); try { sessionStorage.setItem(key, JSON.stringify(best)); } catch (e) { /* ignore */ } }
       })
