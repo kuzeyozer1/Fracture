@@ -85,7 +85,7 @@
 /bot battle stop</pre>
       <p>A Red army and a Blue army appear 16 blocks in front of you. A boss bar shows how many are left on each side. The battle ends when one side is gone, after 6 minutes, or with <code>/bot battle stop</code>. The result is shown in the Staff tab.</p>
       <ul>
-        <li><b>Classes:</b> <code>sword</code>, <code>archer</code>, <code>mace</code>, <code>spear</code>, <code>axe</code>, <code>knight</code> and <code>mixed</code>.</li>
+        <li><b>Classes:</b> <code>sword</code>, <code>archer</code>, <code>mace</code>, <code>spear</code>, <code>axe</code>, <code>knight</code>, <code>elytra</code> and <code>mixed</code>.</li>
         <li><b>Size:</b> up to 40 a side by default. Server owners can raise <code>battleMaxPerSide</code> up to 100.</li>
         <li>Battle bots leave players alone unless a player hits them, so you can stand in the middle and watch.</li>
         <li>Bots with spears lunge at you from a few blocks away, and hard or insane bots with maces jump with a wind burst before they smash.</li>
@@ -98,9 +98,31 @@
 /bot squad &lt;n&gt; [difficulty] [prefix] [kit]
 /bot duel [difficulty] [weapon]
 /bot follow|guard|attack|freeze|tp|remove &lt;bot&gt;
-/bot set &lt;bot&gt; difficulty|weapon|armor|skin|team|kit &lt;value&gt;
+/bot set &lt;bot&gt; difficulty|weapon|armor|skin|team|kit|style &lt;value&gt;
+/bot styles
 /bot build &lt;structure&gt; [bots]</pre>
       <p>Give a bot any name ("?" picks a random one) and any kit. The Bots tab does all of this with buttons. To keep the server smooth, bots with no player within 80 blocks rest, and only the 30 bots nearest to players think at once.</p>
+    </div>
+
+    <div class="block" id="playstyles">
+      <h2>🪽 Bot playstyles <span class="tag">Mod</span> <span class="tag new">New</span></h2>
+      <p>Pick how a bot fights with <code>/bot set &lt;bot&gt; style &lt;style&gt;</code>. <code>/bot styles</code> lists them and <code>/bot info &lt;bot&gt;</code> shows a bot's style and items. A style adds the items it needs.</p>
+      <ul>
+        <li><b>auto</b> (default): uses what its kit has. A kit with an elytra, a mace and rockets (like most Wemmbu and ShoeBilly kits) makes an elytra mace bot.</li>
+        <li><b>elytra_mace</b>: rockets up on an elytra, dives, takes the elytra off just above you and smashes you with a mace.</li>
+        <li><b>wind_glider</b>: launches with a wind charge, glides and smashes (no rockets).</li>
+        <li><b>wind_bully</b>: throws wind charges that knock you into the air.</li>
+        <li><b>shield</b>: blocks when your hit is charged or you draw a bow, then hits back.</li>
+        <li><b>shield_breaker</b>: switches to an axe when you block and disables your shield.</li>
+        <li><b>combo</b>: w-taps for extra knockback and hits you again in the air.</li>
+        <li><b>trident</b>: throws tridents from far away, and riptides in water or rain.</li>
+        <li><b>potions</b>: splashes healing, strength and speed on itself, and harming and slowness on you.</li>
+        <li><b>cobweb</b>: traps you in a cobweb and crits you, and cuts its own way out.</li>
+        <li><b>water_clutch</b>: places water before landing from a big fall and puts out fire (not in the Nether).</li>
+        <li><b>pearl_escape</b>: pearls away when it is low, heals, then fights again.</li>
+        <li><b>everything</b>: all of them (except the wind glider).</li>
+      </ul>
+      <p>Harder bots fly higher, aim better and block more often. Cobwebs and water placed by bots disappear again, and thrown tridents can't be picked up. Army battles have an <code>elytra</code> class: <code>/bot battle 10 elytra sword</code>.</p>
     </div>
 
     <div class="block" id="orbital">
