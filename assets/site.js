@@ -90,6 +90,9 @@
   }
   function applyRel(kind, info) {
     if (!info) return;
+    // the page may already link a newer jar hosted on this site; only switch to a release that is newer still
+    var cur = $('[data-ver="' + kind + '"]');
+    if (cur && !newer(info.v, cur.textContent.trim())) return;
     $$('[data-dl="' + kind + '"]').forEach(function (a) { a.href = info.url; });
     $$('[data-ver="' + kind + '"]').forEach(function (s) { s.textContent = info.v; });
   }

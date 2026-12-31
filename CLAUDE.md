@@ -9,7 +9,11 @@ anchors.
 - **Keep the "Kuzey AI" helper in sync**: when Fracture's features, versions or this site change, also update the
   `ai-chat` Supabase Edge Function's SYSTEM prompt (project `ahdidgzraaisooduipkt`, `verify_jwt: false`). Always start
   from the live version of the function.
-- Never commit `.litematic` files: the Unstable SMP builds are paid content.
+- Never commit Unstable SMP `.litematic` files: they are paid content. The only exception is the Aura builds in
+  `assets/aura/aura_*.litematic` (from the Aura Unstable SMP recreation world by Vox (Voxy), Airtxet (Air) and Pink),
+  which the owner chose to offer as a download on `download.html#aura`. Always keep their credits there.
+- The Fabric mod jar from 2.11.0 on is hosted here in `assets/files/` (the code moved to the private repo
+  `kuzeyozer1/fracture-private`).
 - Claiming a kit replaces the player's whole inventory (armour and offhand too; the ender chest stays), and operators
   never get kit cooldowns. Keep the site's wording in line with that.
 - Don't put secrets here: the repository is public.
