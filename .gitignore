@@ -2,3 +2,4 @@ _site/
 __pycache__/
 *.litematic
 .DS_Store
+!assets/aura/aura_*.litematic

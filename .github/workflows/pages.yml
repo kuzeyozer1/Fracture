@@ -31,9 +31,9 @@ jobs:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: python3 tools/build.py --check
-      - name: Make sure no paid builds are in the site
+      - name: Make sure no paid builds are in the site (only the Aura builds in assets/aura are allowed)
         run: |
-          if find . -iname '*.litematic' -not -path './.git/*' | grep -q .; then
+          if find . -iname '*.litematic' -not -path './.git/*' -not -path './_site/*' | grep -v '^./assets/aura/aura_[a-z0-9_]*\.litematic$' | grep -q .; then
             echo "::error::.litematic files must never be published"; exit 1
           fi
       - if: github.event_name != 'pull_request'
